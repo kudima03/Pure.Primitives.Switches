@@ -20,7 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - APIs that call `Equals` internally, such as `List<T>.Contains`.
   - Your own records that hold switches and use the generated `Equals`: give
     them their own `Equals`.
-- **Breaking:** `Pure.Primitives` dependency updated from 3.8.0 to 4.0.0, whose
+- **Breaking:** `Pure.Primitives` dependency updated from 3.8.0 to 4.1.0, whose
   primitives also throw from `Equals`. Branch selection is unaffected: it
   compares hashes, not instances.
 

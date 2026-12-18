@@ -54,6 +54,11 @@ public sealed record TimeSwitch<TSelector> : ITime
 
     public INumber<ushort> Nanosecond => CachedTime.Value.Nanosecond;
 
+    public bool Equals(TimeSwitch<TSelector>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

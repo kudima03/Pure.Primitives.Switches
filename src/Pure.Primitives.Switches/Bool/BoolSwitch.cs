@@ -49,6 +49,11 @@ public sealed record BoolSwitch<TSelector> : IBool
         }
     }
 
+    public bool Equals(BoolSwitch<TSelector>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

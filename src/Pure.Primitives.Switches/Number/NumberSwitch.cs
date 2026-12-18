@@ -50,6 +50,11 @@ public sealed record NumberSwitch<TSelector, TNumber> : INumber<TNumber>
         }
     }
 
+    public bool Equals(NumberSwitch<TSelector, TNumber>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -100,6 +100,36 @@ public sealed record NumberSwitchTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NumberSwitch<IString, int>(
+                new RandomString(),
+                [],
+                x => new DeterminedHash(x)
+            ).Equals(
+                new NumberSwitch<IString, int>(
+                    new RandomString(),
+                    [],
+                    x => new DeterminedHash(x)
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NumberSwitch<IString, int>(
+                new RandomString(),
+                [],
+                x => new DeterminedHash(x)
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

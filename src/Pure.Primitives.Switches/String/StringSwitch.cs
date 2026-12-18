@@ -63,6 +63,11 @@ public sealed record StringSwitch<TSelector> : IString
         return TextValue.Select(x => new Char(x)).GetEnumerator();
     }
 
+    public bool Equals(StringSwitch<TSelector>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -48,6 +48,11 @@ public sealed record DateSwitch<TSelector> : IDate
 
     public INumber<ushort> Year => CachedTime.Value.Year;
 
+    public bool Equals(DateSwitch<TSelector>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

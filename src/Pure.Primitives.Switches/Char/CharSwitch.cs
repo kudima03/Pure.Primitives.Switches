@@ -49,6 +49,11 @@ public sealed record CharSwitch<TSelector> : IChar
         }
     }
 
+    public bool Equals(CharSwitch<TSelector>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

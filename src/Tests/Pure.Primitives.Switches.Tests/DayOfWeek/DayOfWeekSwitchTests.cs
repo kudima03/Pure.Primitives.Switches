@@ -102,6 +102,36 @@ public sealed record DayOfWeekSwitchTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DayOfWeekSwitch<IString>(
+                new RandomString(),
+                [],
+                x => new DeterminedHash(x)
+            ).Equals(
+                new DayOfWeekSwitch<IString>(
+                    new RandomString(),
+                    [],
+                    x => new DeterminedHash(x)
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DayOfWeekSwitch<IString>(
+                new RandomString(),
+                [],
+                x => new DeterminedHash(x)
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

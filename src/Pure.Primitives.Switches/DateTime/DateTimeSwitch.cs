@@ -60,6 +60,11 @@ public sealed record DateTimeSwitch<TSelector> : IDateTime
 
     public INumber<ushort> Nanosecond => CachedDateTime.Value.Nanosecond;
 
+    public bool Equals(DateTimeSwitch<TSelector>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

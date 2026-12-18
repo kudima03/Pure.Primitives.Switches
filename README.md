@@ -36,6 +36,8 @@ Matching is done by hash, not by equality or predicates: a branch matches when t
 
 Every type has two constructors: `(parameter, branches, hashFactory)` and `(parameter, branches, hashFactory, defaultValue)`. For `NumberSwitch`, `TNumber` must satisfy `System.Numerics.INumber<TNumber>`.
 
+All types are `sealed record`s and implement `Equals`, `GetHashCode` and `ToString` as `throw new NotSupportedException()` — equality and formatting flow through the underlying value, not the wrapper.
+
 ## Usage
 
 ```csharp

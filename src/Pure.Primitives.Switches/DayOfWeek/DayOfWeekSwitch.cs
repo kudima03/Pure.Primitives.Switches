@@ -50,6 +50,11 @@ public sealed record DayOfWeekSwitch<TSelector> : IDayOfWeek
         }
     }
 
+    public bool Equals(DayOfWeekSwitch<TSelector>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

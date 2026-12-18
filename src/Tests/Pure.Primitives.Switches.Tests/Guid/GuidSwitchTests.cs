@@ -107,6 +107,36 @@ public sealed record GuidSwitchTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new GuidSwitch<IString>(
+                new RandomString(),
+                [],
+                x => new DeterminedHash(x)
+            ).Equals(
+                new GuidSwitch<IString>(
+                    new RandomString(),
+                    [],
+                    x => new DeterminedHash(x)
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new GuidSwitch<IString>(
+                new RandomString(),
+                [],
+                x => new DeterminedHash(x)
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

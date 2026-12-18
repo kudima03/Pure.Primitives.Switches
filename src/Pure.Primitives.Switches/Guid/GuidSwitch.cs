@@ -49,6 +49,11 @@ public sealed record GuidSwitch<TSelector> : IGuid
         }
     }
 
+    public bool Equals(GuidSwitch<TSelector>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
